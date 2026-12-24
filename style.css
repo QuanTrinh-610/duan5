@@ -1,0 +1,230 @@
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: radial-gradient(
+        circle at center,
+        #123c42,
+        #071b2b,
+        #020817
+    );
+
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-top: 25px;
+}
+
+h1 {
+    color: #ffe99a;
+    font-size: clamp(27px, 6vw, 48px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px gold, 0 0 35px orange;
+    animation: titleGlow 2s infinite alternate;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #b8eaff;
+    letter-spacing: 2px;
+}
+
+.tree {
+    position: relative;
+    width: 300px;
+    height: 440px;
+    margin: 20px auto 0;
+    filter: drop-shadow(0 0 20px #00ff88);
+}
+
+.star {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: gold;
+    font-size: 65px;
+    z-index: 4;
+    animation: starGlow 1s infinite alternate;
+}
+
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(120deg, #087a3d, #00a653, #064d2b);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.layer1 {
+    top: 45px;
+    width: 130px;
+    height: 120px;
+}
+
+.layer2 {
+    top: 105px;
+    width: 200px;
+    height: 150px;
+}
+
+.layer3 {
+    top: 180px;
+    width: 270px;
+    height: 165px;
+}
+
+.layer4 {
+    top: 265px;
+    width: 300px;
+    height: 155px;
+}
+
+.trunk {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 65px;
+    background: linear-gradient(90deg, #69350d, #bd752f, #69350d);
+}
+
+.light {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    z-index: 3;
+    box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+    animation: blink 1s infinite alternate;
+}
+
+.ground {
+    width: 330px;
+    height: 15px;
+    margin: 15px auto;
+    border-radius: 50%;
+    background: #b4f9ff;
+    filter: blur(12px);
+    opacity: 0.5;
+}
+
+.footer {
+    margin-top: 20px;
+    color: #ffe9a8;
+    letter-spacing: 2px;
+}
+
+button {
+    margin-top: 18px;
+    padding: 12px 25px;
+    border: 1px solid gold;
+    border-radius: 30px;
+    color: white;
+    background: #087a55;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0bbd78;
+    box-shadow: 0 0 20px #00ffae;
+}
+
+@keyframes blink {
+    from {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes starGlow {
+    from {
+        text-shadow: 0 0 10px gold;
+        transform: translateX(-50%) scale(0.9) rotate(-8deg);
+    }
+    to {
+        text-shadow: 0 0 35px yellow;
+        transform: translateX(-50%) scale(1.1) rotate(8deg);
+    }
+}
+
+@keyframes titleGlow {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+}
+.wish {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 18px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,215,0,0.5);
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(255,215,0,0.2);
+    animation: appear 2s ease;
+}
+
+.wish h2 {
+    color: #ffe66d;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px gold;
+}
+
+.wish p {
+    color: #e0f7ff;
+    line-height: 1.8;
+    margin: 8px;
+}
+
+.wish h3 {
+    margin-top: 15px;
+    color: #ffdf70;
+    text-shadow: 0 0 15px orange;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.share-area {
+    margin: 20px auto;
+    text-align: center;
+}
+
+#shareMessage {
+    margin-top: 12px;
+    color: #ffe99a;
+    font-size: 14px;
+}
